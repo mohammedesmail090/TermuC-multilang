@@ -182,12 +182,19 @@ public class Tokenizer {
 			ArrayList<Pair> tokens = new ArrayList<>();
 			Lexer lexer=language.newLexer(new CharSeqReader(_hDoc));
 			int type=-1, ltype=-1, ttype=-1, ltp=-1;
+			boolean include = false; // inside an #include line
 			int idx=0;
 			String identifier=null;//存储标识符
 			language.clearUserWord();
 			while (type!=Lexer.EOF && !_abort.isSet()){
 				try {
 					type=lexer.yylex();
+					// keep the whole "#include <name>" line in the preprocessor color
+					if (type == Lexer.PRETREATMENT_LINE && lexer.yytext().contains("include"))
+						include = true;
+					else if (type == Lexer.NEW_LINE || lexer.yytext().indexOf('\n') >= 0)
+						include = false;
+
 					if (type!=ltp) {
 						switch (type)
 						{
@@ -272,6 +279,8 @@ public class Tokenizer {
 							default:
                                 ltype = NORMAL;
 						}
+                        if (include && type != Lexer.COMMENT && type != Lexer.NEW_LINE)
+                            ltype = SINGLE_SYMBOL_LINE_A;
                         if (ltype != ttype) {
                             tokens.add(new Pair(_hDoc.logicalToRealIndex(idx), ltype));
                             ttype = ltype;
