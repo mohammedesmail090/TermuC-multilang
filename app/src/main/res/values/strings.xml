@@ -121,6 +121,7 @@
         <item>Visual Studio</item>
         <item>VS Code</item>
         <item>Code::Blocks</item>
+        <item>Code::Blocks Dark</item>
         <item>Atom One Dark</item>
         <item>Atom One Light</item>
         <item>Dracula</item>
@@ -140,6 +141,7 @@
         <item>vs</item>
         <item>vsc</item>
         <item>cb</item>
+        <item>cbd</item>
         <item>atom</item>
         <item>atoml</item>
         <item>drac</item>

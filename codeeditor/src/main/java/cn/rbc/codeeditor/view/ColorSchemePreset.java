@@ -8,7 +8,8 @@ public final class ColorSchemePreset extends ColorScheme {
 	private static final String[][] DATA = {
 		{"vs", "1", "1E1E1E DCDCDC 569CD6 DCDCAA 4EC9B0 4FC1FF 9CDCFE C586C0 D69D85 B5CEA8 57A64A 4EC9B0 B4B4B4 BD63C5"},
 		{"vsc", "1", "1F1F1F D4D4D4 C586C0 DCDCAA 4EC9B0 4FC1FF 9CDCFE 569CD6 CE9178 B5CEA8 6A9955 4EC9B0 D4D4D4 D7BA7D"},
-		{"cb", "0", "FFFFFF 000000 0000A0 8B4513 007F7F 7B00B5 1A1A6E B00060 0000FF F000F0 737373 0000A0 FF0000 008000"},
+		{"cb", "0", "FFFFFF 000000 00008B 000000 000000 007A33 000000 00008B 0000FF F000F0 737373 00008B FF0000 1E8020"},
+		{"cbd", "1", "1E1E1E D4D4D4 569CD6 D4D4D4 D4D4D4 4EC97A D4D4D4 569CD6 6CA8FF FF6BFF 8A8A8A 569CD6 FF6B6B 6ABF4B"},
 		{"atom", "1", "282C34 ABB2BF C678DD 61AFEF E5C07B 56B6C2 E06C75 BE5046 98C379 D19A66 7F848E E5C07B 56B6C2 61AFEF"},
 		{"atoml", "0", "FAFAFA 383A42 A626A4 4078F2 C18401 0184BC E45649 CA1243 50A14F 986801 A0A1A7 C18401 0184BC 4078F2"},
 		{"drac", "1", "282A36 F8F8F2 FF79C6 50FA7B 8BE9FD 8BE9FD F8F8F2 BD93F9 F1FA8C BD93F9 6272A4 8BE9FD FF79C6 FFB86C"},
@@ -25,6 +26,17 @@ public final class ColorSchemePreset extends ColorScheme {
 	private static final HashMap<String, ColorScheme> CACHE = new HashMap<>();
 
 	private final boolean dark;
+	// Code::Blocks only: red punctuation and orange character literals (0 = not used)
+	private int punctuation, character;
+
+	@Override
+	public int getTokenColor(int token) {
+		if (token == cn.rbc.codeeditor.util.Tokenizer.NOTE && punctuation != 0)
+			return punctuation;
+		if (token == cn.rbc.codeeditor.util.Tokenizer.SINGLE_SYMBOL_DELIMITED_B && character != 0)
+			return character;
+		return super.getTokenColor(token);
+	}
 
 	private ColorSchemePreset(boolean dark, String palette) {
 		this.dark = dark;
@@ -58,6 +70,11 @@ public final class ColorSchemePreset extends ColorScheme {
 			for (String[] d : DATA)
 				if (d[0].equals(id)) {
 					s = new ColorSchemePreset("1".equals(d[1]), d[2]);
+					if (id.startsWith("cb")) {
+						ColorSchemePreset p = (ColorSchemePreset) s;
+						p.punctuation = p.dark ? 0xFFFF6B6B : 0xFFFF0000;
+						p.character = p.dark ? 0xFFE5A04B : 0xFFE08000;
+					}
 					CACHE.put(id, s);
 				}
 		return s;

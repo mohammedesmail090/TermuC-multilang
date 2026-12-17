@@ -207,8 +207,10 @@ public class Tokenizer {
 								break;
 								// string, char
 							case Lexer.STRING_LITERAL:
-							case Lexer.CHARACTER_LITERAL:
                                 ltype = SINGLE_SYMBOL_DELIMITED_A;
+								break;
+							case Lexer.CHARACTER_LITERAL:
+                                ltype = SINGLE_SYMBOL_DELIMITED_B;
 								break;
 								// number
 							case Lexer.INTEGER_LITERAL:
@@ -242,6 +244,10 @@ public class Tokenizer {
                                 while (p < _hDoc.length() && _hDoc.charAt(p) == ' ')
                                     p++;
                                 ltype = p < _hDoc.length() && _hDoc.charAt(p) == '(' ? FUNCTION : VARIABLE;
+                                String word = lexer.yytext();
+                                if (word.equals("std") || word.equals("cout") || word.equals("cin")
+                                        || word.equals("cerr") || word.equals("endl"))
+                                    ltype = BUILTIN;
 								break;
 								// symbols
 							case Lexer.LPAREN:// (

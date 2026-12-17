@@ -40,6 +40,15 @@
         <item name="android:actionBarStyle">@style/FlatBarLight</item>
         <item name="android:actionButtonStyle">@style/actionButton</item>
     </style>
+    <style name="T_cbd" parent="@android:style/Theme.Material">
+        <item name="android:colorPrimary">#2B2B2B</item>
+        <item name="android:colorPrimaryDark">#2B2B2B</item>
+        <item name="android:navigationBarColor">#2B2B2B</item>
+        <item name="android:colorBackground">#1E1E1E</item>
+        <item name="android:colorAccent">#8B4513</item>
+        <item name="android:actionBarStyle">@style/FlatBar</item>
+        <item name="android:actionButtonStyle">@style/actionButton</item>
+    </style>
     <style name="T_atom" parent="@android:style/Theme.Material">
         <item name="android:colorPrimary">#21252B</item>
         <item name="android:colorPrimaryDark">#21252B</item>
