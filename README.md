@@ -6,6 +6,36 @@
 
 TermuC is a simple C/C++ IDE backed on Termux. Based on [MrIkso/CodeEditor](//github.com/MrIkso/CodeEditor)
 
+> **About this fork.** This is an experimental fork of [RainbowC0/TermuC](https://github.com/RainbowC0/TermuC) that adds more languages, editor themes and faster completion. The additions were written with the help of an AI assistant (Claude) and are licensed under the same GPL-3.0 license as the original. All credit for TermuC goes to its author.
+
+## New in this fork
+
+### Languages
+
+| Language | Highlighting | Completion | Run button | Language server |
+|----------|--------------|------------|------------|-----------------|
+| C / C++ | yes | clangd | build / run | `clangd` |
+| Python (`.py`) | yes | built-in + server | `python` | `pylsp` |
+| Java (`.java`) | yes | built-in | `java File.java` | - |
+| Rust (`.rs`) | yes | built-in | `cargo run` if there is a `Cargo.toml`, otherwise `rustc` | - |
+| Ruby (`.rb`) | yes | built-in | `ruby` | - |
+
+Install the tools you need inside Termux:
+
+```sh
+pkg install python openjdk-17 rust ruby
+```
+
+Functions, classes, variables, built-ins and decorators get their own colors in Python, Rust and Ruby, and functions/variables in C-like languages.
+
+### Themes
+
+Visual Studio, VS Code, Code::Blocks (light and dark), Atom One (dark and light), Dracula, Monokai, Nord, Tokyo Night, Gruvbox, Solarized Dark, GitHub Light, Hacker Green, Hacker Amber and Midnight Ocean. Choose one in the settings.
+
+### Completion
+
+Built-in suggestions appear instantly (keywords, built-ins, common modules and methods). When a language server is running, its answer is requested once per word and then filtered locally while you keep typing.
+
 [<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
     alt="Get it on F-Droid"
     height="80">](https://f-droid.org/packages/cn.rbc.termuc)
@@ -25,7 +55,7 @@ This app uses `com.termux.RUN_COMMAND` to call Termux to run command, and run `c
 
 ## Python support (pylsp)
 
-`.py` files are served by the [python-lsp-server](https://github.com/python-lsp/python-lsp-server) the same way C/C++ files are served by `clangd`: it is started in Termux through `netcat` on **port + 1** of the configured server port (default `48456`), so both servers can run at the same time. Install it in Termux once:
+`.py` files are served by the [python-lsp-server](https://github.com/python-lsp/python-lsp-server) the same way C/C++ files are served by `clangd`: it is started in Termux through `netcat` on **port + 2** of the configured server port (default `48457`; `48456` is reserved for the GDB debug connection), so all servers can run at the same time. Install it in Termux once:
 
 ```sh
 pkg install python
