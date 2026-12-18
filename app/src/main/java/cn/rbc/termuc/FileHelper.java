@@ -22,6 +22,7 @@ public class FileHelper {
 		exts.add("java");
 		exts.add("js");
         exts.add("json");
+		exts.add("rb");
 		exts.add("rs");
 		exts.add("py");
 		exts.add("pyw");

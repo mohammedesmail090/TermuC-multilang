@@ -32,7 +32,8 @@ TextEditor.OnEditedListener {
     TYPE_JSON = 16,
 	TYPE_PYTHON = 32,
 	TYPE_RUST = 64,
-	TYPE_HEADER = 128,
+	TYPE_RUBY = 128,
+	TYPE_HEADER = 256,
 	TYPE_TXT = 0,
 	TYPE_BLOB = 0x80000000,
 	TYPE_MASK = TYPE_HEADER - 1;
@@ -131,7 +132,7 @@ TextEditor.OnEditedListener {
     /** Languages run directly by a command: no gdb, built-in completion. */
     final boolean isScript() {
         int t = type & TYPE_MASK;
-        return t == TYPE_PYTHON || t == TYPE_JAVA || t == TYPE_RUST;
+        return t == TYPE_PYTHON || t == TYPE_JAVA || t == TYPE_RUST || t == TYPE_RUBY;
     }
 
     final String runCommand(File f) {
@@ -140,6 +141,8 @@ TextEditor.OnEditedListener {
             return "python " + p;
         if ((type & TYPE_MASK) == TYPE_JAVA)
             return "java " + p;
+        if ((type & TYPE_MASK) == TYPE_RUBY)
+            return "ruby " + p;
         for (File d = f.getParentFile(); d != null; d = d.getParentFile())
             if (new File(d, "Cargo.toml").exists())
                 return "cargo run";
@@ -184,6 +187,9 @@ TextEditor.OnEditedListener {
         } else if (tp == TYPE_JAVASCRIPT) {
             C = "node";
             TextEditor.setLanguage(LanguageJavascript.getInstance());
+        } else if (tp == TYPE_RUBY) {
+            C = "ruby";
+            TextEditor.setLanguage(cn.rbc.codeeditor.lang.ruby.LanguageRuby.getInstance());
         } else if (tp == TYPE_RUST) {
             C = "rust";
             TextEditor.setLanguage(cn.rbc.codeeditor.lang.LanguageRust.getInstance());
@@ -465,6 +471,8 @@ TextEditor.OnEditedListener {
                 return TYPE_PYTHON;
             case "java":
                 return TYPE_JAVA;
+            case "rb":
+                return TYPE_RUBY;
             case "rs":
                 return TYPE_RUST;
             case "js":

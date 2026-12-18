@@ -56,11 +56,17 @@ public final class Lsp implements Runnable {
         return inited && !isEnded();
     }
 
-    /** TCP port of this server. pylsp uses the clangd port + 1 so both can run together. */
+    /** Port used by the GDB/MI connection (MainActivity, DebugPanel); no language server may take it. */
+    static final int GDB_PORT = 48456;
+
+    /** TCP port of this server. pylsp uses the clangd port + 2 so both can run together. */
     final int port() {
         int p = Application.lsp_port;
         if (kind == KIND_PY) {
-            p = p < 65535 ? p + 1 : p - 1;
+            int step = p < 65533 ? 1 : -1;
+            p += 2 * step;
+            if (p == GDB_PORT)
+                p += step;
         }
         return p;
     }
