@@ -32,6 +32,10 @@ Functions, classes, variables, built-ins and decorators get their own colors in 
 
 Visual Studio, VS Code, Code::Blocks (light and dark), Atom One (dark and light), Dracula, Monokai, Nord, Tokyo Night, Gruvbox, Solarized Dark, GitHub Light, Hacker Green, Hacker Amber and Midnight Ocean. Choose one in the settings.
 
+### Icons
+
+File and folder icons come from [Material Icon Theme](https://github.com/material-extensions/vscode-material-icon-theme) (MIT license, copyright Material Extensions). The license text is in `LICENSES/material-icon-theme-LICENSE.txt`.
+
 ### Completion
 
 Built-in suggestions appear instantly (keywords, built-ins, common modules and methods). When a language server is running, its answer is requested once per word and then filtered locally while you keep typing.

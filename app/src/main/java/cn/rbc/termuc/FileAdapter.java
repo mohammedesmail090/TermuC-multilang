@@ -89,7 +89,7 @@ public class FileAdapter extends BaseAdapter implements Comparator<FileItem>, Fi
 	}
 
 	public int compare(FileItem a, FileItem b) {
-		boolean ad=(a.icon==R.drawable.ic_folder_24), bd=(b.icon==R.drawable.ic_folder_24);
+		boolean ad=FileIcons.isFolder(a.icon), bd=FileIcons.isFolder(b.icon);
 		return ad==bd?
 			a.name.compareToIgnoreCase(b.name)
 			:ad?-1:1;
