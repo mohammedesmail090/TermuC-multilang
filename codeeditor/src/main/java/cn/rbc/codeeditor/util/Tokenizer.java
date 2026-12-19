@@ -47,7 +47,7 @@ public class Tokenizer {
     /** True only for the Visual Studio / VS Code themes: finer token classes (see ColorSchemePreset). */
     public static volatile boolean vsStyle = false;
     private static final java.util.Set<String> CONTROL_WORDS = new java.util.HashSet<>(java.util.Arrays.asList((
-        "return if else for while do switch case default break continue goto try catch throw finally except raise"
+        "return if else for while do switch case default break continue goto try catch throw finally except raise using"
         + " import from with yield await elif pass assert del public private protected co_return co_await co_yield").split(" ")));
     private static final java.util.Set<String> PRIMITIVES = new java.util.HashSet<>(java.util.Arrays.asList((
         "int long short char bool float double void unsigned signed auto wchar_t char8_t char16_t char32_t").split(" ")));
