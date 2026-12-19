@@ -282,6 +282,21 @@ public final class Lsp implements Runnable {
         return Tokenizer.UNKNOWN;
     }
 
+    /** Visual Studio / VS Code themes: clangd's classes keep their finer colors. */
+    public int nativeTokenVs(int semTok, String text) {
+        if (semTok >= semToks.length) return Tokenizer.UNKNOWN;
+        switch (semToks[semTok]) {
+            case NAMESPACE: return Tokenizer.NAMESPACE;
+            case TYPE:
+            case CLASS:
+            case ENUM:
+            case STRUCT:
+            case INTERFACE: return Tokenizer.isPrimitive(text) ? Tokenizer.KEYWORD : Tokenizer.CLASSNAME;
+            case KEYWORD: return Tokenizer.isControl(text) ? Tokenizer.CONTROL : Tokenizer.KEYWORD;
+        }
+        return Tokenizer.UNKNOWN;
+    }
+
     static SemToken semValueOf(String str) {
         try {
             return SemToken.valueOf(str);

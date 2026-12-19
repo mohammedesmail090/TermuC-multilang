@@ -224,6 +224,14 @@ public class Utils {
             case "vsc": preset = R.style.T_vsc; break;
             case "cb": preset = R.style.T_cb; break;
             case "cbd": preset = R.style.T_cbd; break;
+            case "cat": preset = R.style.T_cat; break;
+            case "rose": preset = R.style.T_rose; break;
+            case "ever": preset = R.style.T_ever; break;
+            case "kana": preset = R.style.T_kana; break;
+            case "ayu": preset = R.style.T_ayu; break;
+            case "owl": preset = R.style.T_owl; break;
+            case "synth": preset = R.style.T_synth; break;
+            case "ghd": preset = R.style.T_ghd; break;
             case "atom": preset = R.style.T_atom; break;
             case "atoml": preset = R.style.T_atoml; break;
             case "drac": preset = R.style.T_drac; break;

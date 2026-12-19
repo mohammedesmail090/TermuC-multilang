@@ -49,6 +49,17 @@ public class Tokenizer {
     private static final java.util.Set<String> CONTROL_WORDS = new java.util.HashSet<>(java.util.Arrays.asList((
         "return if else for while do switch case default break continue goto try catch throw finally except raise"
         + " import from with yield await elif pass assert del public private protected co_return co_await co_yield").split(" ")));
+    private static final java.util.Set<String> PRIMITIVES = new java.util.HashSet<>(java.util.Arrays.asList((
+        "int long short char bool float double void unsigned signed auto wchar_t char8_t char16_t char32_t").split(" ")));
+
+    public static boolean isControl(String w) {
+        return CONTROL_WORDS.contains(w);
+    }
+
+    public static boolean isPrimitive(String w) {
+        return PRIMITIVES.contains(w);
+    }
+
     private static final java.util.Set<String> STD_TYPES = new java.util.HashSet<>(java.util.Arrays.asList((
         "string wstring vector map unordered_map set unordered_set list array deque queue stack pair tuple"
         + " shared_ptr unique_ptr size_t ostream istream ofstream ifstream stringstream function optional").split(" ")));

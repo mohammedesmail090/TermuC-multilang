@@ -157,6 +157,78 @@
         <item name="android:actionBarStyle">@style/FlatBar</item>
         <item name="android:actionButtonStyle">@style/actionButton</item>
     </style>
+    <style name="T_cat" parent="@android:style/Theme.Material">
+        <item name="android:colorPrimary">#181825</item>
+        <item name="android:colorPrimaryDark">#181825</item>
+        <item name="android:navigationBarColor">#181825</item>
+        <item name="android:colorBackground">#1E1E2E</item>
+        <item name="android:colorAccent">#89B4FA</item>
+        <item name="android:actionBarStyle">@style/FlatBar</item>
+        <item name="android:actionButtonStyle">@style/actionButton</item>
+    </style>
+    <style name="T_rose" parent="@android:style/Theme.Material">
+        <item name="android:colorPrimary">#1F1D2E</item>
+        <item name="android:colorPrimaryDark">#1F1D2E</item>
+        <item name="android:navigationBarColor">#1F1D2E</item>
+        <item name="android:colorBackground">#191724</item>
+        <item name="android:colorAccent">#EBBCBA</item>
+        <item name="android:actionBarStyle">@style/FlatBar</item>
+        <item name="android:actionButtonStyle">@style/actionButton</item>
+    </style>
+    <style name="T_ever" parent="@android:style/Theme.Material">
+        <item name="android:colorPrimary">#232A2E</item>
+        <item name="android:colorPrimaryDark">#232A2E</item>
+        <item name="android:navigationBarColor">#232A2E</item>
+        <item name="android:colorBackground">#2D353B</item>
+        <item name="android:colorAccent">#A7C080</item>
+        <item name="android:actionBarStyle">@style/FlatBar</item>
+        <item name="android:actionButtonStyle">@style/actionButton</item>
+    </style>
+    <style name="T_kana" parent="@android:style/Theme.Material">
+        <item name="android:colorPrimary">#16161D</item>
+        <item name="android:colorPrimaryDark">#16161D</item>
+        <item name="android:navigationBarColor">#16161D</item>
+        <item name="android:colorBackground">#1F1F28</item>
+        <item name="android:colorAccent">#7E9CD8</item>
+        <item name="android:actionBarStyle">@style/FlatBar</item>
+        <item name="android:actionButtonStyle">@style/actionButton</item>
+    </style>
+    <style name="T_ayu" parent="@android:style/Theme.Material">
+        <item name="android:colorPrimary">#171B24</item>
+        <item name="android:colorPrimaryDark">#171B24</item>
+        <item name="android:navigationBarColor">#171B24</item>
+        <item name="android:colorBackground">#1F2430</item>
+        <item name="android:colorAccent">#FFD173</item>
+        <item name="android:actionBarStyle">@style/FlatBar</item>
+        <item name="android:actionButtonStyle">@style/actionButton</item>
+    </style>
+    <style name="T_owl" parent="@android:style/Theme.Material">
+        <item name="android:colorPrimary">#010E1A</item>
+        <item name="android:colorPrimaryDark">#010E1A</item>
+        <item name="android:navigationBarColor">#010E1A</item>
+        <item name="android:colorBackground">#011627</item>
+        <item name="android:colorAccent">#82AAFF</item>
+        <item name="android:actionBarStyle">@style/FlatBar</item>
+        <item name="android:actionButtonStyle">@style/actionButton</item>
+    </style>
+    <style name="T_synth" parent="@android:style/Theme.Material">
+        <item name="android:colorPrimary">#1A1826</item>
+        <item name="android:colorPrimaryDark">#1A1826</item>
+        <item name="android:navigationBarColor">#1A1826</item>
+        <item name="android:colorBackground">#262335</item>
+        <item name="android:colorAccent">#36F9F6</item>
+        <item name="android:actionBarStyle">@style/FlatBar</item>
+        <item name="android:actionButtonStyle">@style/actionButton</item>
+    </style>
+    <style name="T_ghd" parent="@android:style/Theme.Material">
+        <item name="android:colorPrimary">#010409</item>
+        <item name="android:colorPrimaryDark">#010409</item>
+        <item name="android:navigationBarColor">#010409</item>
+        <item name="android:colorBackground">#0D1117</item>
+        <item name="android:colorAccent">#D2A8FF</item>
+        <item name="android:actionBarStyle">@style/FlatBar</item>
+        <item name="android:actionButtonStyle">@style/actionButton</item>
+    </style>
     <style name="FlatBar" parent="@android:style/Widget.Material.ActionBar.Solid">
         <item name="android:elevation">0dp</item>
         <item name="android:background">?android:attr/colorPrimary</item>

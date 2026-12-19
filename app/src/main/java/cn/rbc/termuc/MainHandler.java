@@ -621,10 +621,12 @@ public class MainHandler extends Handler {
                 Pair p = spans.get(curr++);
                 if (p.first >= rpos) {
                     if (p.first == rpos && (curr == spans.size() || spans.get(curr).first == doc.logicalToRealIndex(pos+len))) {
-                        tok = lsp.nativeToken(tok);
+                        boolean vs = Tokenizer.vsStyle;
+                        tok = vs ? lsp.nativeTokenVs(tok, doc.subSequence(pos, Math.min(dlen, pos+len)).toString())
+                                 : lsp.nativeToken(tok);
                         if (tok != Tokenizer.UNKNOWN) {
                             p.second = tok;
-                            if (tok == Tokenizer.TYPE)
+                            if (tok == Tokenizer.TYPE && !vs)
                                 tps.add(doc.subSequence(pos, Math.min(dlen, pos+len)).toString());
                         }
                         curr++;
