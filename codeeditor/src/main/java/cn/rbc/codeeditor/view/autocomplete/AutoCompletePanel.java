@@ -228,10 +228,49 @@ public class AutoCompletePanel implements OnItemClickListener {
         }
         if (out.isEmpty())
             return false;
+        rank(out);
         _off = word.length();
         _adapter.abort();
         update(out);
         return true;
+    }
+
+    /** Orders server results by closeness to the typed word: exact, prefix (shortest first), contains. */
+    public void rank(ArrayList<ListItem> l) {
+        Document doc = _textField.getText();
+        int caret = _textField.getCaretPosition();
+        final String word = doc.subSequence(wordStart(doc, caret), caret).toString();
+        if (word.length() == 0)
+            return;
+        final String low = word.toLowerCase();
+        java.util.Collections.sort(l, new java.util.Comparator<ListItem>() {
+            private String name(ListItem it) {
+                String s = it.label == null ? "" : it.label;
+                int a = 0;
+                while (a < s.length() && !Character.isUnicodeIdentifierPart(s.charAt(a)))
+                    a++;
+                int b = a;
+                while (b < s.length() && Character.isUnicodeIdentifierPart(s.charAt(b)))
+                    b++;
+                return s.substring(a, b);
+            }
+
+            private int score(String n) {
+                if (n.equals(word)) return 0;
+                if (n.startsWith(word)) return 1;
+                String x = n.toLowerCase();
+                if (x.startsWith(low)) return 2;
+                return x.contains(low) ? 3 : 4;
+            }
+
+            public int compare(ListItem p, ListItem q) {
+                String a = name(p), b = name(q);
+                int sa = score(a), sb = score(b);
+                if (sa != sb)
+                    return sa - sb;
+                return sa <= 2 ? a.length() - b.length() : 0;
+            }
+        });
     }
 
     public void invalidate() {

@@ -556,7 +556,9 @@ final class PythonComplete {
 			}
 		}
 		// ranking: exact match, then names starting with the text (shortest first for modules), then names containing it
-		List<String[]> exact = new ArrayList<String[]>(), pre = new ArrayList<String[]>(), sub = new ArrayList<String[]>();
+		if (dot >= 0)
+			byLength = true;
+		List<String[]> exact = new ArrayList<String[]>(), pre = new ArrayList<String[]>(), prei = new ArrayList<String[]>(), sub = new ArrayList<String[]>();
 		Set<String> seen = new HashSet<String>();
 		boolean underscore = prefix.startsWith("_");
 		for (String[] c : cand) {
@@ -569,19 +571,25 @@ final class PythonComplete {
 			String n = name.toLowerCase();
 			if (name.equals(prefix))
 				exact.add(c);
-			else if (n.startsWith(lower))
+			else if (name.startsWith(prefix))
 				pre.add(c);
+			else if (n.startsWith(lower))
+				prei.add(c);
 			else if (lower.length() >= 2 && n.indexOf(lower) > 0)
 				sub.add(c);
 		}
-		if (byLength)
-			java.util.Collections.sort(pre, new java.util.Comparator<String[]>() {
+		if (byLength) {
+			java.util.Comparator<String[]> cmp = new java.util.Comparator<String[]>() {
 				public int compare(String[] x, String[] y) {
 					return x[0].length() - y[0].length();
 				}
-			});
+			};
+			java.util.Collections.sort(pre, cmp);
+			java.util.Collections.sort(prei, cmp);
+		}
 		List<String[]> out = new ArrayList<String[]>(exact);
 		out.addAll(pre);
+		out.addAll(prei);
 		out.addAll(sub);
 		while (out.size() > MAX)
 			out.remove(out.size() - 1);

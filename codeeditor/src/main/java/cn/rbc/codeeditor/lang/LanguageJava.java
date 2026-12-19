@@ -98,4 +98,9 @@ public class LanguageJava extends Language{
 		out.remove(input.substring(dot + 1));
 		return new java.util.ArrayList<>(out);
 	}
+
+	@Override
+	public java.util.List<String[]> completeItems(String input, CharSequence doc, int caret) {
+		return cn.rbc.codeeditor.lang.dict.JavaComplete.get().complete(input, doc, caret, getKeywords(), getUserWord());
+	}
 }

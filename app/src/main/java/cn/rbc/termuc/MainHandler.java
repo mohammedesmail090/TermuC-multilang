@@ -455,8 +455,10 @@ public class MainHandler extends Handler {
 								AutoCompletePanel pan = ed.getAutoCompletePanel();
                                 if (py)
                                     pan.serverResult(id, (ArrayList<ListItem>)tmp1);
-                                else
+                                else {
+                                    pan.rank((ArrayList<ListItem>)tmp1);
                                     pan.update((ArrayList<ListItem>)tmp1);
+                                }
                                 if (pan.isShow()) {
                                     ed.getSigHelpPanel().hide();
                                 }
