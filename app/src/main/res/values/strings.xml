@@ -82,6 +82,7 @@
 	<string name="install_via">Install via</string>
 	<string name="init_termux">Initialize Termux</string>
 	<string name="init_inform">To complete the configuration, please copy the instructions and jump to Termux paste run.\nDuring runtime, it is necessary to manually configure permissions for Termux on all system settings pages.</string>
+	<string name="choose_langs">Choose the languages to install</string>
 	<string name="copy_jump">Copy &amp; jump</string>
     <string name="init_prefix"
         >STR=Setup\\ storage;<i

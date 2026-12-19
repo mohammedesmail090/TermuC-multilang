@@ -148,16 +148,63 @@ public class Utils {
 		}
 	}
 
+	private static final String[] LANGS = {"C / C++", "Python", "Java", "Rust", "Ruby"};
+
+	/** Asks which languages to install, then copies a setup script for exactly those. */
+	public static void chooseLanguages(final Activity ctx) {
+		final boolean[] on = {true, true, false, false, false};
+		Builder bd = new Builder(ctx);
+		bd.setTitle(R.string.choose_langs);
+		bd.setMultiChoiceItems(LANGS, on, new DialogInterface.OnMultiChoiceClickListener() {
+			public void onClick(DialogInterface d, int which, boolean checked) {
+				on[which] = checked;
+			}
+		});
+		bd.setPositiveButton(R.string.copy_jump, new DialogInterface.OnClickListener() {
+			public void onClick(DialogInterface d, int which) {
+				copyJump(ctx, on);
+			}
+		});
+		bd.setNegativeButton(android.R.string.cancel, null);
+		bd.create().show();
+	}
+
+	private static String installScript(boolean[] on) {
+		StringBuilder t = new StringBuilder();
+		if (on[0])
+			t.append("echo Installing C/C++;pkg i clang ccache -y;");
+		if (on[1])
+			t.append("echo Installing Python;pkg i python -y;PYL='python-lsp-server[pyflakes,pycodestyle,autopep8,rope]';"
+				+ "pip install -q \"$PYL\" || pip install -q --break-system-packages \"$PYL\";");
+		if (on[2])
+			t.append("echo Installing Java;pkg i openjdk-17 -y;");
+		if (on[3])
+			t.append("echo Installing Rust;pkg i rust -y;");
+		if (on[4])
+			t.append("echo Installing Ruby;pkg i ruby -y;");
+		t.append("apt autoremove --purge;apt clean;echo ok");
+		return t.toString();
+	}
+
 	public static void copyJump(Context ctx) {
+		copyJump(ctx, new boolean[]{true, true, false, false, false});
+	}
+
+	public static void copyJump(Context ctx, boolean[] on) {
 		ClipboardManager cm = (ClipboardManager)ctx.getSystemService(Context.CLIPBOARD_SERVICE);
 		try {
 			BufferedInputStream is = new BufferedInputStream(ctx.getAssets().open("init"));
 			StringBuilder sb = new StringBuilder(ctx.getString(R.string.init_prefix));
 			int i;
 			byte[] bt = new byte[1024];
+			StringBuilder asset = new StringBuilder();
 			while ((i = is.read(bt)) > 0)
-				sb.append(new String(bt, 0, i));
+				asset.append(new String(bt, 0, i));
 			is.close();
+			// the asset holds the permission setup; the installs are generated from the choice
+			int cut = asset.indexOf("echo $ICL;");
+			sb.append(cut >= 0 ? asset.substring(0, cut) : asset.toString());
+			sb.append(installScript(on));
 			ClipData cd = ClipData.newPlainText("Label", sb.toString());
 			cm.setPrimaryClip(cd);
             Intent it = ctx.getPackageManager().getLaunchIntentForPackage(TERMUX);
@@ -176,7 +223,7 @@ public class Utils {
 		}
 		public void onClick(DialogInterface p1, int p2) {
 			if (p2 == DialogInterface.BUTTON_POSITIVE) {
-				copyJump(mCtx);
+				chooseLanguages(mCtx);
 			} else {
 				mCtx.getPreferences(Activity.MODE_PRIVATE).edit().putBoolean(MainActivity.INITAPP, false).commit();
 			}

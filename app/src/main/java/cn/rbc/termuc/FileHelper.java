@@ -68,6 +68,61 @@ public class FileHelper {
 		return fis;
 	}
 
+	private static int languageIcon(String suffix) {
+		if (suffix == null)
+			return R.drawable.ic_file_24;
+		switch (suffix.toLowerCase()) {
+			case "py": case "pyw": return R.drawable.ic_lang_py;
+			case "java": return R.drawable.ic_lang_java;
+			case "rs": return R.drawable.ic_lang_rust;
+			case "rb": return R.drawable.ic_lang_ruby;
+			case "c": return R.drawable.ic_lang_c;
+			case "cpp": case "cc": case "cxx": case "c++": return R.drawable.ic_lang_cpp;
+			case "h": case "hpp": case "hh": case "hxx": return R.drawable.ic_lang_h;
+		}
+		return CODE_EXTENS.contains(suffix) ? R.drawable.ic_code_24 : R.drawable.ic_file_24;
+	}
+
+	/** Starter content for a new empty file, chosen by extension; null if there is none. */
+	public static String templateFor(String name) {
+		int dot = name.lastIndexOf('.');
+		if (dot < 0)
+			return null;
+		String base = name.substring(0, dot);
+		switch (name.substring(dot + 1).toLowerCase()) {
+			case "py": case "pyw":
+				return "print(\"Hello, World!\")\n";
+			case "c":
+				return "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello, World!\\n\");\n    return 0;\n}\n";
+			case "cpp": case "cc": case "cxx": case "c++":
+				return "#include <iostream>\n\nint main() {\n    std::cout << \"Hello, World!\" << std::endl;\n    return 0;\n}\n";
+			case "h": case "hpp": case "hh": case "hxx":
+				return "#pragma once\n";
+			case "java":
+				String cls = base.replaceAll("[^A-Za-z0-9_$]", "_");
+				if (cls.length() == 0 || Character.isDigit(cls.charAt(0)))
+					cls = "_" + cls;
+				return "public class " + cls + " {\n    public static void main(String[] args) {\n        System.out.println(\"Hello, World!\");\n    }\n}\n";
+			case "rs":
+				return "fn main() {\n    println!(\"Hello, World!\");\n}\n";
+			case "rb":
+				return "puts \"Hello, World!\"\n";
+		}
+		return null;
+	}
+
+	public static void writeTemplate(File f) throws IOException {
+		String t = templateFor(f.getName());
+		if (t == null)
+			return;
+		OutputStream os = openOutputStream(f);
+		try {
+			os.write(t.getBytes("UTF-8"));
+		} finally {
+			os.close();
+		}
+	}
+
 	private static FileItem toFileItem(boolean dir, String n) {
 		int icon;
 		if (dir)
@@ -75,7 +130,7 @@ public class FileHelper {
 		else {
             int i = n.lastIndexOf(".");
 			String suffix = i >= 0 ? n.substring(i+1) : null;
-			icon = CODE_EXTENS.contains(suffix) ? R.drawable.ic_code_24 : R.drawable.ic_file_24;
+			icon = languageIcon(suffix);
 		}
 		return new FileItem(icon, n);
 	}

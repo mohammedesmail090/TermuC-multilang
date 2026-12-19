@@ -11,6 +11,16 @@ android {
         versionName "0.2.4"
     }
 
+    signingConfigs {
+        debug {
+            // fixed key so every build can update the previous one
+            storeFile file('termuc-debug.keystore')
+            storePassword 'android'
+            keyAlias 'termuc'
+            keyPassword 'android'
+        }
+    }
+
     buildTypes {
         release {
             minifyEnabled true

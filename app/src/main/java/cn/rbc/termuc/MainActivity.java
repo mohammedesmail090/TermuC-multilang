@@ -274,14 +274,20 @@ HeaderAdapter.OnChangedListener, View.OnLayoutChangeListener {
 				String pth;
 				File f = lastFrag==null?null:lastFrag.getFile();
 				if (Project.rootPath == null) {
-					sb = new StringBuilder("x=$TMPDIR/m;");
+					// cc is "ccache" when installed (empty otherwise); only the -c step can be cached
+					sb = new StringBuilder("x=$TMPDIR/m;cc=$(command -v ccache);");
+					sb.append("$cc ");
 					sb.append(lastFrag.getC());
-					sb.append(" \"");
+					sb.append(" -c \"");
 					sb.append(Utils.escape(f.getAbsolutePath()));
 					sb.append("\" ");
 					sb.append(Application.cflags);
 					if (!Application.cflags.contains("-g"))
 						sb.append(" -g");
+					sb.append(" -Wno-unused-command-line-argument -o $x.o && ");
+					sb.append(lastFrag.getC());
+					sb.append(" $x.o ");
+					sb.append(Application.cflags);
 					sb.append(" -o $x && ");
 					pth = pwd.getAbsolutePath();
 				} else {
@@ -912,7 +918,9 @@ HeaderAdapter.OnChangedListener, View.OnLayoutChangeListener {
 			File f = new File(pwd, name);
 			if (tv.getId() == R.id.newfile) {
 				try {
-					FileHelper.createFile(f, p2 == DialogInterface.BUTTON_NEUTRAL);
+					boolean made = FileHelper.createFile(f, p2 == DialogInterface.BUTTON_NEUTRAL);
+					if (made && p2 != DialogInterface.BUTTON_NEUTRAL)
+						FileHelper.writeTemplate(f);
 					refresh();
 				} catch (IOException e) {
 					e.printStackTrace();
