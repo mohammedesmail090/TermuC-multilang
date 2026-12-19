@@ -15,8 +15,14 @@ public class LanguagePython extends Language {
 
 	private LanguagePython() {
 		setKeywords(PythonLexer.KEYWORDS);
+		PythonComplete.preload();
 		addNames(new String[]{"print", "input", "len", "range", "open", "enumerate",
 			"isinstance", "sorted", "sum", "min", "max", "zip", "map", "super", "self"});
+	}
+
+	@Override
+	public java.util.List<String[]> completeItems(String input, CharSequence doc, int caret) {
+		return PythonComplete.complete(input, doc, caret, PythonLexer.KEYWORDS, getUserWord());
 	}
 
 	@Override

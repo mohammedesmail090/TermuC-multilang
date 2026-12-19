@@ -237,8 +237,9 @@ public class AutoCompletePanel implements OnItemClickListener {
     public void update(CharSequence constraint, int caret) {
         Language lang = Tokenizer.getLanguage();
         String input = constraint.toString();
-        List<String> words = lang.complete(input);
-        if (words == null) { // other languages: unchanged behaviour
+        List<String[]> items = lang.completeItems(input, _textField.getText(), caret);
+        List<String> words = items == null ? lang.complete(input) : null;
+        if (items == null && words == null) { // other languages: unchanged behaviour
             if (input.endsWith("."))
                 dismiss();
             else
@@ -250,11 +251,20 @@ public class AutoCompletePanel implements OnItemClickListener {
                 && word.startsWith(_reqPrefix) && showCached(word))
             return;
         ArrayList<ListItem> out = new ArrayList<>();
-        for (String w : words) {
-            ListItem it = new ListItem();
-            it.label = w;
-            it.kind = w.endsWith("()") ? 2 : 0;
-            out.add(it);
+        if (items != null) {
+            for (String[] s : items) {
+                ListItem it = new ListItem();
+                it.label = s[0];
+                it.kind = Integer.parseInt(s[1]);
+                out.add(it);
+            }
+        } else {
+            for (String w : words) {
+                ListItem it = new ListItem();
+                it.label = w;
+                it.kind = w.endsWith("()") ? 2 : 0;
+                out.add(it);
+            }
         }
         _off = word.length();
         _adapter.abort();

@@ -77,6 +77,11 @@ public abstract class Language
 		return null;
 	}
 
+	/** Rich completion: {label, LSP kind number} pairs; null means the language has none. */
+	public java.util.List<String[]> completeItems(String input, CharSequence doc, int caret) {
+		return null;
+	}
+
 	public String[] getKeywords()
 	{
 		return _keyword;
