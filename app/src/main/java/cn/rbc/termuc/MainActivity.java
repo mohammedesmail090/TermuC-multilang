@@ -264,7 +264,7 @@ HeaderAdapter.OnChangedListener, View.OnLayoutChangeListener {
 					File script = lastFrag.getFile();
 					// ';' keeps the window open so errors stay readable
 					Utils.run(this, Utils.PREF.concat("/usr/bin/bash"), new String[]{"-c",
-						lastFrag.runCommand(script)
+						Utils.timed(lastFrag.runCommand(script))
 						+ "; read -n1 -rsp \"\nPress any key to exit...\""},
 						script.getParent(), false);
 					return true;
@@ -292,7 +292,7 @@ HeaderAdapter.OnChangedListener, View.OnLayoutChangeListener {
 					pth = Project.rootPath;
 				}
 				if (id == R.id.run)
-					sb.append("${x[@]}");
+					sb.append(Utils.timed("${x[@]}"));
 				else {
 					sb.append("/system/bin/toybox nc -l -s 127.0.0.1 -p 48456 nice -n -20 gdb -q -i=mi -ret -tty `tty` --args ${x[@]} 2>/dev/null");
 					String fn = f.getName();

@@ -275,4 +275,10 @@ public class Utils {
         t.setView(ll);
         return t;
     }
+
+	/** Wraps a shell command so that its exit status and wall-clock time are printed when it ends. */
+	static String timed(String cmd) {
+		return "{ s=${EPOCHREALTIME//[.,]/}; " + cmd + "; c=$?; e=${EPOCHREALTIME//[.,]/}; u=$((e-s)); "
+			+ "printf '\\n\\nProcess returned %d (0x%X)   execution time : %d.%03d s' $c $c $((u/1000000)) $(((u%1000000)/1000)); }";
+	}
 }
