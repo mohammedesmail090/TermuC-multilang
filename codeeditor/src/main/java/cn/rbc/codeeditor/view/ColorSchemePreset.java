@@ -6,8 +6,8 @@ import java.util.HashMap;
 public final class ColorSchemePreset extends ColorScheme {
 	// id, dark, then: background foreground keyword function class builtin variable self string number comment type operator decorator
 	private static final String[][] DATA = {
-		{"vs", "1", "1E1E1E DCDCDC 569CD6 DCDCAA 4EC9B0 4FC1FF 9CDCFE C586C0 D69D85 B5CEA8 57A64A 4EC9B0 B4B4B4 BD63C5"},
-		{"vsc", "1", "1F1F1F D4D4D4 C586C0 DCDCAA 4EC9B0 4FC1FF 9CDCFE 569CD6 CE9178 B5CEA8 6A9955 4EC9B0 D4D4D4 D7BA7D"},
+		{"vs", "1", "1E1E1E D4D4D4 569CD6 DCDCAA 4EC9B0 DCDCAA 9CDCFE 569CD6 CE9178 B5CEA8 6A9955 569CD6 D4D4D4 C586C0 C586C0 4EC9B0 9CDCFE 9C9CFF 4FC1FF"},
+		{"vsc", "1", "1E1E1E D4D4D4 569CD6 DCDCAA 4EC9B0 DCDCAA 9CDCFE 569CD6 CE9178 B5CEA8 6A9955 569CD6 D4D4D4 C586C0 C586C0 4EC9B0 9CDCFE CE9178 4FC1FF"},
 		{"cb", "0", "FFFFFF 000000 00008B 000000 000000 007A33 000000 00008B 0000FF F000F0 737373 00008B FF0000 1E8020"},
 		{"cbd", "1", "1E1E1E D4D4D4 569CD6 D4D4D4 D4D4D4 4EC97A D4D4D4 569CD6 6CA8FF FF6BFF 8A8A8A 569CD6 FF6B6B 6ABF4B"},
 		{"atom", "1", "282C34 ABB2BF C678DD 61AFEF E5C07B 56B6C2 E06C75 BE5046 98C379 D19A66 7F848E E5C07B 56B6C2 61AFEF"},
@@ -28,6 +28,18 @@ public final class ColorSchemePreset extends ColorScheme {
 	private final boolean dark;
 	// Code::Blocks only: red punctuation and orange character literals (0 = not used)
 	private int punctuation, character;
+	// Visual Studio / VS Code only: extra token classes (0 = not used)
+	private boolean vsStyle;
+	private int control, namespace, stream, includePath, constant;
+
+	public boolean isVsStyle() {
+		return vsStyle;
+	}
+
+	@Override
+	public boolean boldKeywords() {
+		return !vsStyle;
+	}
 
 	@Override
 	public int getTokenColor(int token) {
@@ -35,6 +47,15 @@ public final class ColorSchemePreset extends ColorScheme {
 			return punctuation;
 		if (token == cn.rbc.codeeditor.util.Tokenizer.SINGLE_SYMBOL_DELIMITED_B && character != 0)
 			return character;
+		if (vsStyle) {
+			switch (token) {
+				case cn.rbc.codeeditor.util.Tokenizer.CONTROL: return control;
+				case cn.rbc.codeeditor.util.Tokenizer.NAMESPACE: return namespace;
+				case cn.rbc.codeeditor.util.Tokenizer.STREAM: return stream;
+				case cn.rbc.codeeditor.util.Tokenizer.INCLUDE_PATH: return includePath;
+				case cn.rbc.codeeditor.util.Tokenizer.CONSTANT: return constant;
+			}
+		}
 		return super.getTokenColor(token);
 	}
 
@@ -61,6 +82,14 @@ public final class ColorSchemePreset extends ColorScheme {
 		setColor(Colorable.SELECTION_BACKGROUND, dark ? 0xFF404A60 : 0xFFB4D5FE);
 		setColor(Colorable.SELECTION_FOREGROUND, c[1]);
 		setColor(Colorable.HIGHLIGHT, 0x55888888);
+		if (c.length > 14) {
+			vsStyle = true;
+			control = c[14];
+			namespace = c[15];
+			stream = c[16];
+			includePath = c[17];
+			constant = c[18];
+		}
 	}
 
 	/** Returns null for ids that are not presets (light, dark, system). */

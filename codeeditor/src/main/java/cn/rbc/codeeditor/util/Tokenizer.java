@@ -41,7 +41,17 @@ public class Tokenizer {
      * :ruby_symbol
      */
     public final static int SINGLE_SYMBOL_WORD = 10;
-    public final static int FUNCTION = 60, CLASSNAME = 61, BUILTIN = 62, SELF = 63, DECORATOR = 64, VARIABLE = 65;
+    public final static int FUNCTION = 60, CLASSNAME = 61, BUILTIN = 62, SELF = 63, DECORATOR = 64, VARIABLE = 65,
+        CONTROL = 66, NAMESPACE = 67, STREAM = 68, INCLUDE_PATH = 69, CONSTANT = 70;
+
+    /** True only for the Visual Studio / VS Code themes: finer token classes (see ColorSchemePreset). */
+    public static volatile boolean vsStyle = false;
+    private static final java.util.Set<String> CONTROL_WORDS = new java.util.HashSet<>(java.util.Arrays.asList((
+        "return if else for while do switch case default break continue goto try catch throw finally except raise"
+        + " import from with yield await elif pass assert del public private protected co_return co_await co_yield").split(" ")));
+    private static final java.util.Set<String> STD_TYPES = new java.util.HashSet<>(java.util.Arrays.asList((
+        "string wstring vector map unordered_map set unordered_set list array deque queue stack pair tuple"
+        + " shared_ptr unique_ptr size_t ostream istream ofstream ifstream stringstream function optional").split(" ")));
     /**
      * Tokens that extend from a single start symbol, inclusive, until the end of line.
      * Up to 2 types of symbols are supported per language, denoted by A and B
@@ -199,7 +209,7 @@ public class Tokenizer {
 						switch (type)
 						{
 							case Lexer.KEYWORD:
-                                ltype = KEYWORD;
+                                ltype = vsStyle && CONTROL_WORDS.contains(lexer.yytext()) ? CONTROL : KEYWORD;
 								break;
 							case Lexer.TYPE:
                                 ltype = TYPE;
@@ -252,7 +262,17 @@ public class Tokenizer {
                                     p++;
                                 ltype = p < _hDoc.length() && _hDoc.charAt(p) == '(' ? FUNCTION : VARIABLE;
                                 String word = lexer.yytext();
-                                if (word.equals("std") || word.equals("cout") || word.equals("cin")
+                                if (vsStyle) {
+                                    if (word.equals("std"))
+                                        ltype = NAMESPACE;
+                                    else if (word.equals("cout") || word.equals("cin") || word.equals("cerr")
+                                            || word.equals("clog") || word.equals("endl"))
+                                        ltype = STREAM;
+                                    else if (STD_TYPES.contains(word))
+                                        ltype = CLASSNAME;
+                                    else if (Character.isUpperCase(word.charAt(0)))
+                                        ltype = word.length() > 1 && word.equals(word.toUpperCase()) ? CONSTANT : CLASSNAME;
+                                } else if (word.equals("std") || word.equals("cout") || word.equals("cin")
                                         || word.equals("cerr") || word.equals("endl"))
                                     ltype = BUILTIN;
 								break;
@@ -280,7 +300,8 @@ public class Tokenizer {
                                 ltype = NORMAL;
 						}
                         if (include && type != Lexer.COMMENT && type != Lexer.NEW_LINE)
-                            ltype = SINGLE_SYMBOL_LINE_A;
+                            ltype = vsStyle ? (type == Lexer.PRETREATMENT_LINE ? SINGLE_SYMBOL_LINE_A : INCLUDE_PATH)
+                                            : SINGLE_SYMBOL_LINE_A;
                         if (ltype != ttype) {
                             tokens.add(new Pair(_hDoc.logicalToRealIndex(idx), ltype));
                             ttype = ltype;

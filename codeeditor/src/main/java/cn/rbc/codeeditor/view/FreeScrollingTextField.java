@@ -1020,8 +1020,8 @@ DialogInterface.OnDismissListener, Runnable {
     // draw text block: a word or continuing spacing
     private void drawTextBlock(Canvas canvas, int start, int end, int token, int x, int y, int w, byte flags) {
         Paint paint = mTextPaint;
-        paint.setTypeface(token == Tokenizer.KEYWORD ? boldTypeface : defTypeface);
         ColorScheme cs = mColorScheme;
+        paint.setTypeface(token == Tokenizer.KEYWORD && cs.boldKeywords() ? boldTypeface : defTypeface);
         if ((flags&4) != 0) { // selected text
             paint.setColor(cs.getColor(Colorable.SELECTION_BACKGROUND));
             drawTextBackground(canvas, x, y, w);

@@ -61,6 +61,8 @@ TextEditor.OnEditedListener {
 		final MainActivity ma = (MainActivity)getActivity();
 		TextEditor editor = ma.newEditor();
 		cn.rbc.codeeditor.view.ColorScheme preset = cn.rbc.codeeditor.view.ColorSchemePreset.get(Application.theme);
+        cn.rbc.codeeditor.util.Tokenizer.vsStyle = preset instanceof cn.rbc.codeeditor.view.ColorSchemePreset
+            && ((cn.rbc.codeeditor.view.ColorSchemePreset) preset).isVsStyle();
         if (preset != null)
             editor.setColorScheme(preset);
         else if ("d".equals(Application.theme)

@@ -23,7 +23,7 @@ TermuC 是一个简单的 C/C++ IDE，采用 Termux 作为后台。项目基于 
 
 ## Python 支持 (pylsp)
 
-`.py` 文件由 [python-lsp-server](https://github.com/python-lsp/python-lsp-server) 提供语言服务，方式与 `clangd` 处理 C/C++ 相同：通过 `netcat` 在 Termux 中启动，端口为所设服务器端口 **+1**（默认 `48456`），两个服务可同时运行。请在 Termux 中安装一次：
+`.py` 文件由 [python-lsp-server](https://github.com/python-lsp/python-lsp-server) 提供语言服务，方式与 `clangd` 处理 C/C++ 相同：通过 `netcat` 在 Termux 中启动，端口为所设服务器端口 **+2**（默认 `48457`；`48456` 保留给 GDB 调试连接），两个服务可同时运行。请在 Termux 中安装一次：
 
 ```sh
 pkg install python

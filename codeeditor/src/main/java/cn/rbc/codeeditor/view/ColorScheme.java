@@ -41,6 +41,11 @@ public abstract class ColorScheme {
     }
 
     // Currently, color scheme is tightly coupled with semantics of the token types
+    /** Keywords are drawn bold unless a scheme says otherwise. */
+    public boolean boldKeywords() {
+        return true;
+    }
+
     public int getTokenColor(int tokenType) {
         Colorable element;
         switch (tokenType) {
