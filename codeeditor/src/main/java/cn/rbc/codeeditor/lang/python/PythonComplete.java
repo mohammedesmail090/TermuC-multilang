@@ -490,10 +490,13 @@ final class PythonComplete {
 		int ls = caret > 0 && caret <= all.length() ? all.lastIndexOf('\n', caret - 1) + 1 : 0;
 		String before = caret <= all.length() ? all.substring(ls, caret) : "";
 		List<String[]> cand = new ArrayList<String[]>();
+		boolean byLength = false;
 		Matcher m;
 		if ((m = FROM.matcher(before)).matches()) {
 			addEntries(MOD.get(m.group(1)), cand, true);
+			byLength = true;
 		} else if ((m = FROM_MOD.matcher(before)).matches() || (m = IMPORT.matcher(before)).matches()) {
+			byLength = true;
 			String tok = input;
 			String parent = tok.indexOf('.') < 0 ? "" : tok.substring(0, tok.lastIndexOf('.') + 1);
 			for (String name : new java.util.TreeSet<String>(MOD.keySet())) {
@@ -552,25 +555,39 @@ final class PythonComplete {
 					cand.add(new String[]{"self", VARIABLE});
 			}
 		}
-		// prefix matches first, then names that merely contain the text
-		List<String[]> out = new ArrayList<String[]>();
+		// ranking: exact match, then names starting with the text (shortest first for modules), then names containing it
+		List<String[]> exact = new ArrayList<String[]>(), pre = new ArrayList<String[]>(), sub = new ArrayList<String[]>();
 		Set<String> seen = new HashSet<String>();
 		boolean underscore = prefix.startsWith("_");
-		for (int pass = 0; pass < 2 && out.size() < MAX; pass++) {
-			for (String[] c : cand) {
-				String label = c[0];
-				String name = label.endsWith("()") ? label.substring(0, label.length() - 2) : label;
-				if (name.equals(prefix) || !underscore && name.startsWith("_") && !name.startsWith("__init__"))
-					continue;
-				String n = name.toLowerCase();
-				boolean ok = pass == 0 ? n.startsWith(lower) : lower.length() >= 2 && n.indexOf(lower) > 0;
-				if (ok && seen.add(label)) {
-					out.add(c);
-					if (out.size() >= MAX)
-						break;
-				}
-			}
+		for (String[] c : cand) {
+			String label = c[0];
+			String name = label.endsWith("()") ? label.substring(0, label.length() - 2) : label;
+			if (!underscore && name.startsWith("_") && !name.startsWith("__init__"))
+				continue;
+			if (!seen.add(label))
+				continue;
+			String n = name.toLowerCase();
+			if (name.equals(prefix))
+				exact.add(c);
+			else if (n.startsWith(lower))
+				pre.add(c);
+			else if (lower.length() >= 2 && n.indexOf(lower) > 0)
+				sub.add(c);
 		}
+		if (byLength)
+			java.util.Collections.sort(pre, new java.util.Comparator<String[]>() {
+				public int compare(String[] x, String[] y) {
+					return x[0].length() - y[0].length();
+				}
+			});
+		List<String[]> out = new ArrayList<String[]>(exact);
+		out.addAll(pre);
+		out.addAll(sub);
+		while (out.size() > MAX)
+			out.remove(out.size() - 1);
+		// nothing left to offer when the only match is the word already typed
+		if (out.size() == 1 && !out.get(0)[0].endsWith("()") && out.get(0)[0].equals(prefix))
+			out.clear();
 		return out;
 	}
 }

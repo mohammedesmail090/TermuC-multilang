@@ -215,10 +215,16 @@ public class AutoCompletePanel implements OnItemClickListener {
             return false;
         String low = word.toLowerCase();
         ArrayList<ListItem> out = new ArrayList<>();
+        int exact = 0; // the item that equals the typed word goes first
         for (ListItem it : _cache) {
             String name = it.insert != null && !it.insert.isEmpty() ? it.insert : it.label;
-            if (name != null && name.toLowerCase().startsWith(low))
-                out.add(it);
+            if (name != null && name.toLowerCase().startsWith(low)) {
+                String bare = name.endsWith("()") ? name.substring(0, name.length() - 2) : name;
+                if (bare.equals(word))
+                    out.add(exact++, it);
+                else
+                    out.add(it);
+            }
         }
         if (out.isEmpty())
             return false;
